@@ -235,11 +235,11 @@ function Shell({ children }: { children: ReactNode }) {
   return (
     <div className="bg-app flex min-h-screen justify-center font-sans text-foreground">
       <div className="relative flex min-h-screen w-full max-w-[430px] flex-col overflow-hidden">
-        <Doodle col={0} row={0} className="absolute -left-6 top-36 h-16 w-24 -rotate-12 opacity-25 animate-floaty" />
-        <Doodle col={2} row={1} className="absolute -right-4 top-[38%] h-24 w-20 rotate-6 opacity-25" />
-        <Doodle col={2} row={2} className="absolute right-6 top-24 h-14 w-14 opacity-40 animate-floaty" />
-        <Doodle col={1} row={2} className="absolute -left-4 top-[62%] h-20 w-16 -rotate-6 opacity-20" />
-        <Doodle col={0} row={1} className="absolute -right-6 bottom-28 h-20 w-28 rotate-12 opacity-25" />
+        <Doodle col={0} row={0} className="absolute -left-6 top-36 h-16 w-24 -rotate-12 opacity-30 animate-floaty" />
+        <Doodle col={2} row={0} className="absolute -right-5 top-[38%] h-24 w-24 rotate-6 opacity-30" />
+        <Doodle col={2} row={2} className="absolute right-6 top-24 h-14 w-14 opacity-45 animate-floaty" />
+        <Doodle col={1} row={2} className="absolute -left-4 top-[62%] h-20 w-16 -rotate-6 opacity-28" />
+        <Doodle col={0} row={1} className="absolute -right-6 bottom-28 h-20 w-28 rotate-12 opacity-30" />
         {children}
       </div>
     </div>
