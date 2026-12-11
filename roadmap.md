@@ -5,3 +5,8 @@
 - [x] Favicon: regenerated from the final hanger logo
 - [x] Background drawings: more visible, kept in the margins
 - [x] Colors: not all blue — light pastel variety (pink, mint, butter, lilac, sky)
+- [x] Destacar logo e slogan sem alterar o cabide.
+- [x] Ampliar fotos e padronizar peças com fundo transparente.
+- [x] Abrir favoritos e trocar peças individualmente.
+- [x] Organizar look e opções lado a lado em telas maiores.
+- [x] Ajustar desenhos nas laterais e verificar celular/computador.

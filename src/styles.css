@@ -101,7 +101,10 @@
   --butter: oklch(0.96 0.05 95);
   --butter-foreground: oklch(0.45 0.11 75);
   --gradient-brand: linear-gradient(120deg, oklch(0.58 0.12 235), oklch(0.55 0.13 285));
-  --gradient-bg: radial-gradient(circle at 10% 0%, var(--blush), transparent 45%), radial-gradient(circle at 100% 30%, var(--mint), transparent 40%), radial-gradient(circle at 20% 100%, var(--sky), transparent 45%);
+  --gradient-bg:
+    radial-gradient(circle at 10% 0%, var(--blush), transparent 45%),
+    radial-gradient(circle at 100% 30%, var(--mint), transparent 40%),
+    radial-gradient(circle at 20% 100%, var(--sky), transparent 45%);
   --shadow-soft: 0 12px 30px -12px color-mix(in oklab, var(--foreground) 18%, transparent);
   --shadow-glow: 0 10px 24px -16px color-mix(in oklab, var(--primary) 30%, transparent);
   --chart-1: oklch(0.646 0.222 41.116);
@@ -165,14 +168,51 @@
   }
 }
 
-@utility bg-app { background-color: var(--background); background-image: var(--gradient-bg); }
-@utility bg-brand { background-image: var(--gradient-brand); }
-@utility shadow-soft { box-shadow: var(--shadow-soft); }
-@utility shadow-glow { box-shadow: var(--shadow-glow); }
+@utility bg-app {
+  background-color: var(--background);
+  background-image: var(--gradient-bg);
+}
+@utility bg-brand {
+  background-image: var(--gradient-brand);
+}
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+@utility shadow-glow {
+  box-shadow: var(--shadow-glow);
+}
 @utility glass {
   background: color-mix(in oklab, var(--card) 72%, transparent);
   backdrop-filter: blur(16px);
   border: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
 }
-@keyframes floaty { 0%,100% { transform: translateY(0) rotate(var(--r,0deg)); } 50% { transform: translateY(-8px) rotate(var(--r,0deg)); } }
-@utility animate-floaty { animation: floaty 6s ease-in-out infinite; }
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--r, 0deg));
+  }
+  50% {
+    transform: translateY(-8px) rotate(var(--r, 0deg));
+  }
+}
+@utility animate-floaty {
+  animation: floaty 6s ease-in-out infinite;
+}
+
+@layer base {
+  html {
+    letter-spacing: 0;
+  }
+  button,
+  input,
+  select {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-floaty,
+  .animate-spin {
+    animation: none;
+  }
+}
