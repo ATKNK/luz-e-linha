@@ -174,26 +174,26 @@ function App() {
   };
   return (
     <Shell>
-      <header className="glass relative z-20 flex items-center justify-between gap-3 border-x-0 border-t-0 px-5 py-5 md:px-10 md:py-6">
+      <header className="glass relative z-20 flex items-center justify-between gap-3 border-x-0 border-t-0 px-5 py-5">
         <div className="min-w-0">
-          <img src={logo} alt="Match Closet" className="h-auto w-[205px] max-w-full md:w-[260px]" />
-          <p className="mt-1 text-xs font-semibold text-muted-foreground md:text-sm">{SLOGAN}</p>
+          <img src={logo} alt="Match Closet" className="h-auto w-[205px] max-w-full" />
+          <p className="mt-1 text-xs font-semibold text-muted-foreground">{SLOGAN}</p>
         </div>
         <span className="shrink-0 rounded-full bg-secondary px-3 py-2 text-xs font-bold text-secondary-foreground">
           {items.length} peças
         </span>
       </header>
-      <main className="relative z-10 flex-1 px-5 pb-28 pt-7 md:px-10 md:pb-32 md:pt-9">
+      <main className="relative z-10 flex-1 px-5 pb-28 pt-7">
         {tab === "look" && !done && (
           <section>
             <div className="mb-6 flex items-center justify-between gap-3">
               <div>
                 <p className="mb-1 text-xs font-bold text-primary">SEU ESTILO, HOJE</p>
-                <h1 className="font-display text-2xl font-bold md:text-3xl">Vamos combinar?</h1>
+                <h1 className="font-display text-2xl font-bold">Vamos combinar?</h1>
               </div>
               <Doodle col={1} row={0} className="h-16 w-20 shrink-0" />
             </div>
-            <div className="grid gap-8 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:gap-10">
+            <div className="grid gap-5">
               <div className="flex flex-col gap-3">
                 {CATS.map((category) => {
                   const item = current(category),
@@ -208,7 +208,7 @@ function App() {
                   return (
                     <div
                       key={category}
-                      className={`flex items-center gap-2 rounded-2xl p-3 md:gap-3 ${style.card}`}
+                      className={`flex items-center gap-2 rounded-2xl p-3 ${style.card}`}
                     >
                       <RoundBtn
                         label={`Peça anterior: ${style.label}`}
@@ -222,10 +222,10 @@ function App() {
                           <img
                             src={item.urlImagem}
                             alt={item.nome}
-                            className="h-24 w-24 shrink-0 rounded-xl bg-card object-contain p-1 md:h-28 md:w-28"
+                            className="h-24 w-24 shrink-0 rounded-xl bg-card object-contain p-1"
                           />
                         ) : (
-                          <div className="grid h-24 w-24 shrink-0 place-items-center rounded-xl bg-card/60 text-muted-foreground md:h-28 md:w-28">
+                          <div className="grid h-24 w-24 shrink-0 place-items-center rounded-xl bg-card/60 text-muted-foreground">
                             <Shirt size={30} />
                           </div>
                         )}
@@ -233,7 +233,7 @@ function App() {
                           <p className={`text-[10px] font-bold uppercase ${style.tag}`}>
                             {style.label}
                           </p>
-                          <p className="mt-1 break-words font-display text-xs font-semibold leading-relaxed sm:text-sm">
+                          <p className="mt-1 break-words font-display text-xs font-semibold leading-relaxed">
                             {item?.nome ?? "Sem peças"}
                           </p>
                           {item ? (
@@ -263,12 +263,8 @@ function App() {
                   );
                 })}
               </div>
-              <div className="md:sticky md:top-6 md:self-start">
-                <div className="hidden md:block">
-                  <h2 className="mb-4 font-display text-lg font-semibold">Seu look</h2>
-                  <OutfitPreview items={chosen} />
-                </div>
-                <div className="flex flex-col gap-3 md:mt-5">
+              <div>
+                <div className="flex flex-col gap-3">
                   <Button
                     disabled={!chosen.length}
                     size="lg"
@@ -298,7 +294,7 @@ function App() {
               Você está pronta e radiante. Aproveite o dia!
             </p>
             <OutfitPreview items={chosen} />
-            <div className="mt-6 grid gap-3 sm:grid-cols-2">
+            <div className="mt-6 grid gap-3">
               <Button variant="outline" className="h-12 rounded-xl" onClick={() => setDone(false)}>
                 <ArrowLeft /> Ajustar look
               </Button>
@@ -321,7 +317,7 @@ function App() {
             {!favs.length ? (
               <Empty doodle={[2, 0]} text="Nenhum look salvo ainda." />
             ) : (
-              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid gap-5">
                 {favs.map((favorite, index) => {
                   const pieces = [
                     favorite.cima,
@@ -393,7 +389,7 @@ function App() {
       {toast && (
         <div
           role="status"
-          className="glass fixed bottom-24 left-1/2 z-40 flex w-max max-w-[calc(100%-2rem)] -translate-x-1/2 items-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold shadow-soft"
+          className="glass fixed bottom-24 left-1/2 z-40 flex w-max max-w-[min(398px,calc(100%-2rem))] -translate-x-1/2 items-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold shadow-soft"
         >
           <Check className="shrink-0 text-primary" size={16} />
           {toast}
@@ -401,7 +397,7 @@ function App() {
       )}
       <nav
         aria-label="Navegação principal"
-        className="glass fixed bottom-4 left-1/2 z-30 flex w-[calc(100%-2rem)] max-w-[480px] -translate-x-1/2 gap-1 rounded-2xl p-2 shadow-soft"
+        className="glass fixed bottom-4 left-1/2 z-30 flex w-[calc(100%-2rem)] max-w-[398px] -translate-x-1/2 gap-1 rounded-2xl p-2 shadow-soft"
       >
         {(
           [
@@ -443,7 +439,7 @@ function OutfitPreview({ items }: { items: Item[] }) {
 function Shell({ children }: { children: ReactNode }) {
   return (
     <div className="bg-app min-h-screen font-sans text-foreground">
-      <div className="relative mx-auto flex min-h-screen w-full max-w-[1100px] flex-col">
+      <div className="relative mx-auto flex min-h-screen w-full max-w-[430px] flex-col">
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
           <Doodle
             col={0}
@@ -453,7 +449,7 @@ function Shell({ children }: { children: ReactNode }) {
           <Doodle
             col={2}
             row={0}
-            className="absolute -right-9 top-[42%] h-28 w-28 rotate-6 opacity-70 md:right-0"
+            className="absolute -right-9 top-[42%] h-28 w-28 rotate-6 opacity-70"
           />
           <Doodle col={2} row={2} className="absolute -right-6 top-[66%] h-16 w-16 opacity-80" />
           <Doodle
@@ -501,7 +497,7 @@ function Title({ children, doodle }: { children: ReactNode; doodle: [number, num
   return (
     <div className="mb-6 flex items-center gap-3">
       <Doodle col={doodle[0]} row={doodle[1]} className="h-12 w-12 shrink-0" />
-      <h1 className="font-display text-2xl font-bold md:text-3xl">{children}</h1>
+      <h1 className="font-display text-2xl font-bold">{children}</h1>
     </div>
   );
 }
@@ -556,7 +552,7 @@ function Closet({
       {!list.length ? (
         <Empty doodle={[2, 1]} text="Nenhuma peça nesta categoria." />
       ) : (
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-4">
           {list.map((item) => (
             <article
               key={item.id}
@@ -602,10 +598,10 @@ function NewItem({ onSave }: { onSave: (item: Item) => void }) {
   const field =
     "w-full rounded-xl border border-input bg-card px-4 py-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary";
   return (
-    <section className="mx-auto max-w-[850px]">
+    <section className="mx-auto w-full">
       <Title doodle={[1, 1]}>Nova peça</Title>
       <form
-        className="grid gap-6 md:grid-cols-2 md:gap-10"
+        className="grid gap-6"
         onSubmit={(event) => {
           event.preventDefault();
           if (!foto || busy || !nome.trim()) return;

@@ -8,5 +8,5 @@
 - [x] Destacar logo e slogan sem alterar o cabide.
 - [x] Ampliar fotos e padronizar peças com fundo transparente.
 - [x] Abrir favoritos e trocar peças individualmente.
-- [x] Organizar look e opções lado a lado em telas maiores.
+- [x] Manter o formato de celular também em telas maiores, conforme preferência atual.
 - [x] Ajustar desenhos nas laterais e verificar celular/computador.
